@@ -8,6 +8,7 @@ import RequireAuth from './components/layout/RequireAuth.jsx'
 import PageStub from './pages/PageStub.jsx'
 import Login from './pages/Login.jsx'
 import Timer from './pages/Timer.jsx'
+import Dashboard from './pages/Dashboard.jsx'
 import Subjects from './pages/Subjects.jsx'
 import Schedule from './pages/Schedule.jsx'
 import More from './pages/More.jsx'
@@ -32,7 +33,7 @@ export default function App() {
                 </RequireAuth>
               }
             >
-              <Route index element={<PageStub title="Dashboard" subtitle="Seu resumo de estudo" />} />
+              <Route index element={<Dashboard />} />
               <Route path="cronometro" element={<Timer />} />
               <Route path="materias" element={<Subjects />} />
               <Route path="cronograma" element={<Schedule />} />
