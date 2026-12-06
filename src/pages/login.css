@@ -1,0 +1,161 @@
+.k-login {
+  min-height: 100vh;
+  display: grid;
+  align-content: center;
+  gap: 24px;
+  padding: calc(var(--safe-top) + 48px) 20px calc(var(--safe-bottom) + 32px);
+}
+.k-login__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.k-login__brand strong {
+  font-size: 24px;
+  font-weight: 700;
+}
+.k-login__hero h1 {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  max-width: 11ch;
+}
+.k-login__hero p {
+  margin-top: 16px;
+  color: var(--text-dim);
+  font-size: 16px;
+  line-height: 1.55;
+  max-width: 34em;
+}
+.k-login__chips {
+  display: none;
+}
+
+.k-login__card {
+  display: grid;
+  gap: 14px;
+  padding: 24px 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+}
+.k-login__card h2 {
+  font-size: 24px;
+  font-weight: 800;
+}
+.k-login__sub {
+  color: var(--text-dim);
+}
+
+.k-field {
+  display: grid;
+  gap: 8px;
+}
+.k-field span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+.k-field input {
+  height: 52px;
+  padding: 0 16px;
+  border-radius: var(--r-field);
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 16px; /* 16px evita o zoom automático do iPhone */
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.k-field input::placeholder {
+  color: var(--text-dim);
+  opacity: 0.8;
+}
+.k-field input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-14);
+}
+
+.k-login__card .k-btn {
+  height: 52px;
+}
+.k-login__aviso {
+  padding: 10px 14px;
+  border-radius: var(--r-control);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.k-login__aviso--erro {
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+}
+.k-login__aviso--ok {
+  background: var(--green-14);
+  border: 1px solid var(--green-30);
+  color: var(--green-light);
+}
+
+.k-login__ou {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.k-login__ou::before,
+.k-login__ou::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--glass-border);
+}
+.k-gicon {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  font-size: 13px;
+  font-weight: 800;
+}
+.k-login__troca {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.k-login__troca button {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--green);
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .k-login {
+    grid-template-columns: 1fr 440px;
+    align-items: center;
+    column-gap: 80px;
+    padding: 0 80px 0 96px;
+  }
+  .k-login__hero h1 {
+    font-size: 56px;
+    max-width: 440px;
+  }
+  .k-login__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .k-login__card {
+    padding: 36px;
+    gap: 16px;
+  }
+}
