@@ -3,6 +3,7 @@ import { Outlet } from 'react-router-dom'
 import useMediaQuery, { DESKTOP_QUERY } from '../../hooks/useMediaQuery.js'
 import { useProfile } from '../../context/ProfileContext.jsx'
 import Intro from '../../intro/Intro.jsx'
+import { beginIntro, endIntro } from '../../intro/reveal.js'
 import Sidebar from './Sidebar.jsx'
 import MobileHeader from './MobileHeader.jsx'
 import TabBar from './TabBar.jsx'
@@ -14,7 +15,11 @@ import './layout.css'
 export default function AppShell() {
   const desktop = useMediaQuery(DESKTOP_QUERY)
   const { ready } = useProfile()
-  const [introDone, setIntroDone] = useState(false)
+  // avisa as telas, antes de desenharem, que a abertura vai rodar (números esperam a onda)
+  const [introDone, setIntroDone] = useState(() => {
+    beginIntro()
+    return false
+  })
   return (
     <div className="k-shell">
       {desktop ? <Sidebar /> : <MobileHeader />}
@@ -22,7 +27,10 @@ export default function AppShell() {
         <Outlet />
       </main>
       {!desktop && <TabBar />}
-      {!introDone && <Intro ready={ready} onDone={() => setIntroDone(true)} />}
+      {!introDone && <Intro ready={ready} onDone={() => {
+          endIntro()
+          setIntroDone(true)
+        }} />}
     </div>
   )
 }

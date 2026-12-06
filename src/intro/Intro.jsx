@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Brand from '../components/layout/Brand.jsx'
 import useMediaQuery, { DESKTOP_QUERY } from '../hooks/useMediaQuery.js'
 import { LoadingGroup } from './Splash.jsx'
+import { setWaveRadius } from './reveal.js'
 import './intro.css'
 
 // Linha do tempo (ms)
@@ -151,6 +152,7 @@ export default function Intro({ ready, onDone }) {
           const t = Math.min(1, (now - t0) / WAVE_MS)
           const e = easeOut(t)
           setMask(coverRef.current, lc.x, lc.y, R * e)
+          setWaveRadius(lc.x, lc.y, R * e - FEATHER / 2)
           ringRef.current.style.transform = `translate(-50%,-50%) scale(${Math.max(e, 0.001)})`
           ringRef.current.style.opacity = t < 0.85 ? 1 : 1 - (t - 0.85) / 0.15
           const t2 = Math.max(0, Math.min(1, (now - t0 - 140) / WAVE_MS))
