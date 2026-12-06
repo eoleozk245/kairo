@@ -6,6 +6,8 @@ import { useAuth } from './AuthContext.jsx'
 const EMPTY = { name: 'Estudante', xp: 0, preferences: {} }
 const COLUMNS = 'name, xp, daily_goal_minutes, weekly_goal_minutes, enem_date, preferences'
 
+export const timeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+
 const ProfileContext = createContext(null)
 
 export function ProfileProvider({ children }) {
@@ -17,8 +19,10 @@ export function ProfileProvider({ children }) {
 
   const load = useCallback(async () => {
     if (!supabase || !user) return
-    const { data } = await supabase.from('profiles').select(COLUMNS).eq('id', user.id).single()
-    return data
+    const [{ data }, streak] = await Promise.all([supabase.from('profiles').select(COLUMNS).eq('id', user.id).single(), supabase.rpc('study_streak', { tz: timeZone() })])
+    if (!data) return data
+    const s = streak.data?.[0]
+    return { ...data, streak: s?.current_days ?? 0, best_streak: s?.best_days ?? 0 }
   }, [user])
 
   useEffect(() => {
@@ -66,7 +70,8 @@ export function ProfileProvider({ children }) {
       fullName: p.name,
       level: levelFromXp(p.xp),
       xpToNext: xpToNextLevel(p.xp),
-      streak: 0, // calculado das sessões de estudo, a partir da etapa do Dashboard
+      streak: p.streak ?? 0,
+      bestStreak: p.best_streak ?? 0,
       loaded: row !== null,
       ready,
       refresh,

@@ -1,5 +1,6 @@
 // Datas da semana (segunda a domingo), sempre no horário do aparelho.
 const MONTHS = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.']
+export const MONTHS_LONG = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
 export const WEEKDAYS_SHORT = ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB', 'DOM']
 export const WEEKDAYS_LETTER = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D']
 export const WEEKDAYS_LONG = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo']
@@ -30,4 +31,12 @@ export function formatMinutes(min) {
 export function formatHours(seconds) {
   const min = Math.floor(seconds / 60)
   return min < 60 ? `${min}min` : `${Math.floor(min / 60)}h`
+}
+
+// Tempo curto para gráficos: "1h50", "3h", "0h45"
+export function formatShort(seconds) {
+  const min = Math.round(seconds / 60)
+  const h = Math.floor(min / 60)
+  const m = min % 60
+  return m === 0 ? `${h}h` : `${h}h${String(m).padStart(2, '0')}`
 }
