@@ -11,6 +11,7 @@ import Timer from './pages/Timer.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import Achievements from './pages/Achievements.jsx'
 import Goals from './pages/Goals.jsx'
+import Notes from './pages/Notes.jsx'
 import Subjects from './pages/Subjects.jsx'
 import Schedule from './pages/Schedule.jsx'
 import More from './pages/More.jsx'
@@ -39,7 +40,7 @@ export default function App() {
               <Route path="cronometro" element={<Timer />} />
               <Route path="materias" element={<Subjects />} />
               <Route path="cronograma" element={<Schedule />} />
-              <Route path="anotacoes" element={<PageStub title="Anotações" subtitle="Resumos e dúvidas por matéria" />} />
+              <Route path="anotacoes/:id?" element={<Notes />} />
               <Route path="metas" element={<Goals />} />
               <Route path="conquistas" element={<Achievements />} />
               <Route path="enem" element={<PageStub title="Enem" subtitle="Contagem regressiva e plano" />} />
