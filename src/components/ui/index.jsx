@@ -1,5 +1,7 @@
 import './ui.css'
+import { useRef } from 'react'
 import Logo from './Logo.jsx'
+import { useReveal } from '../../intro/reveal.js'
 
 export { Logo }
 
@@ -15,9 +17,11 @@ export function GlassCard({ as: Tag = 'div', tint = false, pad, className, style
 
 // value: de 0 a 1
 export function ProgressBar({ value = 0, color, height = 8, className, ...rest }) {
-  const v = Math.max(0, Math.min(1, value))
+  const ref = useRef(null)
+  const shown = useReveal(ref) // durante a abertura, a barra só enche quando a onda passa
+  const v = shown ? Math.max(0, Math.min(1, value)) : 0
   return (
-    <div className={cx('k-bar', className)} style={{ '--h': `${height}px` }} role="progressbar" aria-valuenow={Math.round(v * 100)} aria-valuemin={0} aria-valuemax={100} {...rest}>
+    <div ref={ref} className={cx('k-bar', className)} style={{ '--h': `${height}px` }} role="progressbar" aria-valuenow={Math.round(v * 100)} aria-valuemin={0} aria-valuemax={100} {...rest}>
       <div className="k-bar__fill" style={{ '--value': v, ...(color && { '--color': color }) }} />
     </div>
   )

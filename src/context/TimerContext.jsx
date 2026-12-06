@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { supabase } from '../lib/supabase.js'
+import { syncAchievements } from '../lib/rewards.js'
 import * as ambient from '../lib/ambient.js'
 import * as engine from '../lib/timerEngine.js'
 import { useAuth } from './AuthContext.jsx'
@@ -99,6 +100,7 @@ export function TimerProvider({ children }) {
       flushing.current = false
       if (wrote) {
         await reloadToday()
+        await syncAchievements() // pode abrir conquistas (ex.: Primeira hora)
         refresh()
       }
     }

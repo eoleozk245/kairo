@@ -61,6 +61,17 @@ export function ProfileProvider({ children }) {
     [user],
   )
 
+  // Colunas do perfil que o usuário pode mudar (metas, data do Enem, nome)
+  const updateProfile = useCallback(
+    async (patch) => {
+      if (!supabase || !user) return { error: new Error('sem sessão') }
+      const { error } = await supabase.from('profiles').update(patch).eq('id', user.id)
+      if (!error) setRow((r) => ({ ...(r ?? EMPTY), ...patch }))
+      return { error }
+    },
+    [user],
+  )
+
   const value = useMemo(() => {
     const p = row ?? EMPTY
     return {
@@ -76,8 +87,9 @@ export function ProfileProvider({ children }) {
       ready,
       refresh,
       updatePreferences,
+      updateProfile,
     }
-  }, [row, ready, refresh, updatePreferences])
+  }, [row, ready, refresh, updatePreferences, updateProfile])
 
   return <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>
 }

@@ -40,3 +40,9 @@ export function formatShort(seconds) {
   const m = min % 60
   return m === 0 ? `${h}h` : `${h}h${String(m).padStart(2, '0')}`
 }
+
+// "10 dez."
+export const shortDate = (d) => `${d.getDate()} ${MONTHS[d.getMonth()]}`
+export const parseDate = (iso) => new Date(`${iso}T00:00:00`)
+export const endOfMonth = (d) => new Date(d.getFullYear(), d.getMonth() + 1, 0)
+export const daysOfMonth = (d) => Array.from({ length: endOfMonth(d).getDate() }, (_, i) => isoDate(new Date(d.getFullYear(), d.getMonth(), i + 1)))

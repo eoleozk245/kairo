@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import useMediaQuery, { DESKTOP_QUERY } from '../../hooks/useMediaQuery.js'
 import { useProfile } from '../../context/ProfileContext.jsx'
+import Toaster from '../ui/Toaster.jsx'
 import Intro from '../../intro/Intro.jsx'
 import { beginIntro, endIntro } from '../../intro/reveal.js'
 import Sidebar from './Sidebar.jsx'
@@ -27,6 +28,7 @@ export default function AppShell() {
         <Outlet />
       </main>
       {!desktop && <TabBar />}
+      <Toaster />
       {!introDone && <Intro ready={ready} onDone={() => {
           endIntro()
           setIntroDone(true)

@@ -42,3 +42,14 @@ export function useReveal(ref) {
   }, [revealed, ref])
   return revealed
 }
+
+// Executa assim que a abertura terminar (ou já, se ela não estiver rodando)
+export function whenIntroDone(fn) {
+  if (!wave.active) return fn()
+  const once = () => {
+    if (wave.active) return
+    subs.delete(once)
+    fn()
+  }
+  subs.add(once)
+}
