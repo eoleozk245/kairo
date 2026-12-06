@@ -1,0 +1,329 @@
+.k-goals-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.k-goals-head .k-btn {
+  height: 48px;
+  padding: 0 22px;
+  font-size: 15px;
+  border-radius: var(--r-control);
+}
+
+/* ---------- Cartões de cima ---------- */
+.k-goals-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.k-gstat {
+  display: grid;
+  gap: 10px;
+  padding: 18px 20px;
+}
+.k-gstat p strong {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.k-gstat p > span {
+  font-size: 14px;
+  color: var(--text-dim);
+}
+.k-gstat__bar {
+  display: grid;
+  gap: 6px;
+}
+.k-gstat__bar > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.k-gstat__bar b {
+  color: var(--green);
+}
+
+/* ---------- Lista de metas ---------- */
+.k-glist {
+  padding: 20px;
+}
+.k-glist__head,
+.k-gdaily__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.k-glist h2,
+.k-gdaily h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+.k-glist__count {
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+  font-weight: 600;
+}
+.k-glist__rows {
+  display: grid;
+  gap: 10px;
+}
+.k-goal-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 150px;
+  grid-template-areas: 'check main pct' 'check main bar';
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 4px;
+  padding: 12px 18px 12px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.k-goal-row__check {
+  grid-area: check;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: var(--ink);
+}
+.k-goal-row.is-done .k-goal-row__check {
+  background: var(--green);
+  border-color: var(--green);
+}
+.k-goal-row__main {
+  grid-area: main;
+  display: grid;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  min-width: 0;
+}
+.k-goal-row__main strong {
+  font-size: 15.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.k-goal-row__main small {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.k-goal-row.is-done .k-goal-row__main strong {
+  color: var(--text-dim);
+}
+.k-goal-row__pct {
+  grid-area: pct;
+  justify-self: end;
+  align-self: end;
+  font-size: 13px;
+  color: var(--green);
+}
+.k-goal-row.is-done .k-goal-row__pct {
+  color: var(--text-dim);
+}
+.k-goal-row__bar {
+  grid-area: bar;
+  align-self: start;
+}
+
+/* ---------- Meta diária ---------- */
+.k-gdaily {
+  --gd-ring: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+}
+.k-gdaily__head {
+  align-self: stretch;
+  margin-bottom: 0;
+}
+.k-gdaily__mob {
+  display: none;
+}
+.k-gdaily__chip {
+  gap: 8px;
+  height: 34px;
+  color: var(--text);
+}
+.k-gdaily__pct {
+  display: none;
+}
+.k-gdaily__time {
+  display: grid;
+  gap: 2px;
+}
+.k-gdaily__time strong {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.k-gdaily__time small {
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+.k-gdaily__streak {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+.k-gdaily__flame {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.k-gdaily__flame svg {
+  color: var(--lime);
+}
+.k-gdaily__days {
+  display: flex;
+  gap: 10px;
+}
+.k-gdaily__days span {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.k-gdaily__days i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid rgba(52, 211, 153, 0.45);
+  color: var(--ink);
+}
+.k-gdaily__days .is-on i {
+  background: var(--green);
+  border-color: var(--green);
+}
+.k-gdaily__days small {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+/* ---------- Computador ---------- */
+.k-goals-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 352px;
+  gap: var(--gap);
+  align-items: stretch;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 899px) {
+  .k-goals-head__label {
+    display: none;
+  }
+  .k-goals-head .k-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  .k-gdaily {
+    --gd-ring: 104px;
+    order: 1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: 'ring head' 'ring streak';
+    align-items: center;
+    gap: 6px 18px;
+    padding: 18px;
+  }
+  .k-gdaily__head {
+    grid-area: head;
+    align-self: end;
+  }
+  .k-goals-main {
+    display: contents;
+  }
+  .k-gdaily h2 {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+  .k-gdaily h2 .k-gdaily__mob {
+    display: inline;
+  }
+  .k-gdaily__chip {
+    display: none;
+  }
+  .k-gdaily__ring {
+    grid-area: ring;
+  }
+  .k-gdaily__time {
+    display: none;
+  }
+  .k-gdaily__pct {
+    display: block;
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .k-gdaily__streak {
+    grid-area: streak;
+    justify-items: start;
+    margin: 0;
+    gap: 10px;
+  }
+  .k-gdaily__days {
+    gap: 6px;
+  }
+  .k-gdaily__days i {
+    width: 22px;
+    height: 22px;
+  }
+  .k-goals-stats {
+    order: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .k-gstat {
+    padding: 16px;
+  }
+  .k-gstat p strong {
+    font-size: 22px;
+  }
+  .k-gstat--chapters {
+    grid-column: 1 / -1;
+  }
+  .k-glist {
+    order: 3;
+  }
+  .k-goal-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'main pct' 'bar bar';
+    padding: 10px 0;
+    background: none;
+    row-gap: 8px;
+    column-gap: 10px;
+  }
+  .k-goal-row__check {
+    display: none;
+  }
+  .k-goal-row__pct {
+    align-self: start;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .k-goal-row__main strong {
+    font-size: 15px;
+    font-weight: 500;
+  }
+}
