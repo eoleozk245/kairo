@@ -1,0 +1,207 @@
+.k-subjects-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.k-subjects-head .k-btn {
+  height: 48px;
+  padding: 0 22px;
+  font-size: 15px;
+  border-radius: var(--r-control);
+}
+.k-empty {
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.k-subj-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---------- Celular: uma linha por matéria ---------- */
+.k-subj {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  grid-template-areas:
+    'icon title pct'
+    'icon meta  meta'
+    'icon bar   bar';
+  column-gap: 14px;
+  row-gap: 4px;
+  align-items: center;
+  padding: 14px 16px;
+}
+.k-subj__icon {
+  grid-area: icon;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 38%, transparent);
+}
+.k-subj__title {
+  grid-area: title;
+  min-width: 0;
+}
+.k-subj__title h3 {
+  font-size: 17px;
+  font-weight: 700;
+}
+.k-subj__title p,
+.k-subj__chap,
+.k-subj__hours {
+  display: none;
+}
+.k-subj__open {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-weight: inherit;
+  font-size: inherit;
+}
+/* a linha toda vira o alvo de toque */
+.k-subj__open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.k-subj__pct {
+  grid-area: pct;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--c);
+}
+.k-subj__meta {
+  grid-area: meta;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+.k-subj__bar {
+  grid-area: bar;
+  --color: var(--c);
+}
+.k-subj__study {
+  display: none;
+}
+
+/* ---------- Computador: cartões 3 por linha ---------- */
+@media (min-width: 900px) {
+  .k-subj-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+  .k-subj {
+    grid-template-columns: 46px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'icon  title title'
+      'chap  chap  pct'
+      'bar   bar   bar'
+      'hours hours study';
+    row-gap: 0;
+    padding: 18px;
+    min-height: 212px;
+    align-content: space-between;
+  }
+  .k-subj__icon {
+    align-self: start;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+  }
+  .k-subj__title {
+    align-self: start;
+    padding-top: 2px;
+  }
+  .k-subj__title h3 {
+    font-size: 18px;
+  }
+  .k-subj__title p {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .k-subj__meta {
+    display: none;
+  }
+  .k-subj__chap {
+    display: block;
+    grid-area: chap;
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 18px;
+    margin-bottom: 8px;
+  }
+  .k-subj__pct {
+    margin-top: 18px;
+    margin-bottom: 8px;
+    align-self: end;
+    justify-self: end;
+    font-size: 13px;
+  }
+  .k-subj__hours {
+    display: block;
+    grid-area: hours;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .k-subj__bar {
+    margin-bottom: 18px;
+  }
+  .k-subj__study {
+    grid-area: study;
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: var(--r-control);
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .k-subj__study:hover {
+    background: var(--green-14);
+    border-color: var(--green-30);
+  }
+  .k-subj__open::after {
+    /* no computador só o título abre a edição; o cartão não é clicável inteiro */
+    display: none;
+  }
+  .k-subj__open:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--green-30);
+    text-underline-offset: 4px;
+  }
+}
+@media (max-width: 899px) {
+  .k-subjects-head__label {
+    display: none;
+  }
+  .k-subjects-head .k-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+}
+
+.k-sub-short { display: none; }
+@media (max-width: 899px) {
+  .k-sub-long { display: none; }
+  .k-sub-short { display: inline; }
+}
