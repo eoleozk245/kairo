@@ -5,13 +5,13 @@ import { SubjectsProvider } from './context/SubjectsContext.jsx'
 import { TimerProvider } from './context/TimerContext.jsx'
 import AppShell from './components/layout/AppShell.jsx'
 import RequireAuth from './components/layout/RequireAuth.jsx'
-import PageStub from './pages/PageStub.jsx'
 import Login from './pages/Login.jsx'
 import Timer from './pages/Timer.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import Achievements from './pages/Achievements.jsx'
 import Goals from './pages/Goals.jsx'
 import Notes from './pages/Notes.jsx'
+import Enem from './pages/Enem.jsx'
 import Subjects from './pages/Subjects.jsx'
 import Schedule from './pages/Schedule.jsx'
 import More from './pages/More.jsx'
@@ -43,7 +43,7 @@ export default function App() {
               <Route path="anotacoes/:id?" element={<Notes />} />
               <Route path="metas" element={<Goals />} />
               <Route path="conquistas" element={<Achievements />} />
-              <Route path="enem" element={<PageStub title="Enem" subtitle="Contagem regressiva e plano" />} />
+              <Route path="enem" element={<Enem />} />
               <Route path="configuracoes" element={<Settings />} />
               <Route path="mais" element={<More />} />
               <Route path="*" element={<Navigate to="/" replace />} />
