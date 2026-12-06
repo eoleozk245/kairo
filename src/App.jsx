@@ -9,6 +9,8 @@ import PageStub from './pages/PageStub.jsx'
 import Login from './pages/Login.jsx'
 import Timer from './pages/Timer.jsx'
 import Dashboard from './pages/Dashboard.jsx'
+import Achievements from './pages/Achievements.jsx'
+import Goals from './pages/Goals.jsx'
 import Subjects from './pages/Subjects.jsx'
 import Schedule from './pages/Schedule.jsx'
 import More from './pages/More.jsx'
@@ -38,8 +40,8 @@ export default function App() {
               <Route path="materias" element={<Subjects />} />
               <Route path="cronograma" element={<Schedule />} />
               <Route path="anotacoes" element={<PageStub title="Anotações" subtitle="Resumos e dúvidas por matéria" />} />
-              <Route path="metas" element={<PageStub title="Metas" subtitle="Semana, mês e meta diária" />} />
-              <Route path="conquistas" element={<PageStub title="Conquistas" subtitle="Nível, XP e medalhas" />} />
+              <Route path="metas" element={<Goals />} />
+              <Route path="conquistas" element={<Achievements />} />
               <Route path="enem" element={<PageStub title="Enem" subtitle="Contagem regressiva e plano" />} />
               <Route path="configuracoes" element={<Settings />} />
               <Route path="mais" element={<More />} />

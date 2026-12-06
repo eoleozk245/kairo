@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button, GlassCard, ProgressBar } from '../components/ui/index.jsx'
 import CountUp from '../components/ui/CountUp.jsx'
 import Icon from '../components/ui/Icon.jsx'
-import { useProfile, timeZone } from '../context/ProfileContext.jsx'
+import { useProfile } from '../context/ProfileContext.jsx'
 import { useSubjects } from '../context/SubjectsContext.jsx'
-import { useTimer } from '../context/TimerContext.jsx'
 import { useReveal } from '../intro/reveal.js'
+import useStudyDays from '../hooks/useStudyDays.js'
 import { supabase } from '../lib/supabase.js'
 import { MONTHS_LONG, WEEKDAYS_LETTER, WEEKDAYS_LONG, WEEKDAYS_SHORT, addDays, formatMinutes, formatShort, hhmm, isoDate, minutesOf, mondayOf, weekdayIndex } from '../lib/week.js'
 import './dashboard.css'
@@ -18,8 +18,6 @@ const sumVals = (o) => Object.values(o).reduce((a, b) => a + b, 0)
 export default function Dashboard() {
   const profile = useProfile()
   const { subjects } = useSubjects()
-  const timer = useTimer()
-  const [rows, setRows] = useState([]) // { day, subject_id, seconds } dos últimos 60 dias
   const [goals, setGoals] = useState([])
   const [blocks, setBlocks] = useState([])
 
@@ -29,7 +27,6 @@ export default function Dashboard() {
 
   useEffect(() => {
     if (!supabase) return
-    supabase.rpc('daily_totals', { tz: timeZone(), days: 60 }).then(({ data }) => setRows(data ?? []))
     supabase
       .from('goals')
       .select('id, subject_id, type, target')
@@ -44,18 +41,7 @@ export default function Dashboard() {
       .then(({ data }) => setBlocks(data ?? []))
   }, [todayIdx])
 
-  // dia -> { total, bySubject }. O dia de hoje vem do cronômetro, que está sempre em dia.
-  const days = useMemo(() => {
-    const map = {}
-    const put = (day, sid, sec) => {
-      const d = (map[day] ??= { total: 0, by: {} })
-      d.total += sec
-      d.by[sid ?? 'other'] = (d.by[sid ?? 'other'] ?? 0) + sec
-    }
-    for (const r of rows) if (r.day !== todayKey) put(r.day, r.subject_id, Number(r.seconds))
-    for (const [sid, sec] of Object.entries(timer.today)) put(todayKey, sid, sec)
-    return map
-  }, [rows, timer.today, todayKey])
+  const { days } = useStudyDays()
 
   const monday = mondayOf(now)
   const weekKeys = Array.from({ length: todayIdx + 1 }, (_, i) => isoDate(addDays(monday, i)))

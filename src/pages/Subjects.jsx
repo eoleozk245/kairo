@@ -4,11 +4,15 @@ import { Button, ProgressBar } from '../components/ui/index.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import Modal from '../components/ui/Modal.jsx'
 import { useSubjects } from '../context/SubjectsContext.jsx'
+import { useProfile } from '../context/ProfileContext.jsx'
 import { useTimer } from '../context/TimerContext.jsx'
+import { awardXp, syncAchievements } from '../lib/rewards.js'
+import { toast } from '../lib/toast.js'
 import { supabase } from '../lib/supabase.js'
 import { formatHours } from '../lib/week.js'
 import './subjects.css'
 
+const CHAPTER_XP = 30
 const PALETTE = ['#34d399', '#bef264', '#2dd4bf', '#a7f3d0', '#86efac', '#99f6e4', '#d9f99d', '#6ee7b7', '#5eead4']
 const pct = (s) => (s.total_chapters > 0 ? Math.min(100, Math.round((s.current_chapter / s.total_chapters) * 100)) : 0)
 
@@ -104,6 +108,7 @@ export default function Subjects() {
 
 function SubjectModal({ subject, onClose, onStudy }) {
   const { addSubject, updateSubject, removeSubject } = useSubjects()
+  const { refresh } = useProfile()
   const [name, setName] = useState(subject?.name ?? '')
   const [color, setColor] = useState(subject?.color ?? PALETTE[0])
   const [total, setTotal] = useState(String(subject?.total_chapters ?? 10))
@@ -124,8 +129,19 @@ function SubjectModal({ subject, onClose, onStudy }) {
     setBusy(true)
     setError('')
     const { error: err } = subject ? await updateSubject(subject.id, { name: n, color, total_chapters: t, current_chapter: c }) : await addSubject({ name: n, color, total_chapters: t })
+    if (err) {
+      setBusy(false)
+      return setError('Não consegui salvar. Confira a internet e tente de novo.')
+    }
+    // cada capítulo novo vale 30 XP (uma vez só, mesmo se o número voltar e subir de novo)
+    if (subject && c > subject.current_chapter) {
+      let gained = 0
+      for (let n = subject.current_chapter + 1; n <= c; n++) if (await awardXp('Capítulo concluído', CHAPTER_XP, `chapter:${subject.id}:${n}`)) gained += CHAPTER_XP
+      if (gained) toast(`Capítulo concluído! +${gained} XP`, 'xp')
+      await syncAchievements()
+      refresh()
+    }
     setBusy(false)
-    if (err) return setError('Não consegui salvar. Confira a internet e tente de novo.')
     onClose()
   }
 
