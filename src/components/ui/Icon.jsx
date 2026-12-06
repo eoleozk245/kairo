@@ -66,6 +66,10 @@ const PATHS = {
   reset: <path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4h4" />,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   minus: <path d="M6 12h12" />,
+  edit: <path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17zM14.5 7.5l3 3" />,
+  close: <path d="M6 6l12 12M18 6L6 18" />,
+  trash: <path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7M10.5 11v5M13.5 11v5" />,
+  back: <path d="M15 5.5L8.5 12l6.5 6.5" />,
 }
 
 export default function Icon({ name, size = 22, className, ...rest }) {

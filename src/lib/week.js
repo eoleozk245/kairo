@@ -1,0 +1,33 @@
+// Datas da semana (segunda a domingo), sempre no horário do aparelho.
+const MONTHS = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.']
+export const WEEKDAYS_SHORT = ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB', 'DOM']
+export const WEEKDAYS_LETTER = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D']
+export const WEEKDAYS_LONG = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo']
+
+const pad = (n) => String(n).padStart(2, '0')
+
+export const isoDate = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+export const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
+// 0 = segunda ... 6 = domingo
+export const weekdayIndex = (d) => (d.getDay() + 6) % 7
+export const mondayOf = (d) => addDays(d, -weekdayIndex(d))
+export const formatDay = (d) => `${d.getDate()} de ${MONTHS[d.getMonth()]}`
+export const formatRange = (monday) => `Semana de ${formatDay(monday)} a ${formatDay(addDays(monday, 6))}`
+
+// "08:00:00" -> "08:00"
+export const hhmm = (t) => String(t).slice(0, 5)
+export const minutesOf = (t) => {
+  const [h, m] = String(t).split(':')
+  return Number(h) * 60 + Number(m)
+}
+export function formatMinutes(min) {
+  const h = Math.floor(min / 60)
+  const m = Math.round(min % 60)
+  if (h === 0) return `${m}min`
+  return m === 0 ? `${h}h` : `${h}h ${m}min`
+}
+// Horas estudadas, como na tela de Matérias: "38h" (ou minutos quando é pouco)
+export function formatHours(seconds) {
+  const min = Math.floor(seconds / 60)
+  return min < 60 ? `${min}min` : `${Math.floor(min / 60)}h`
+}
