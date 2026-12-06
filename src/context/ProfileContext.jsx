@@ -1,19 +1,49 @@
-import { createContext, useContext } from 'react'
+import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { supabase } from '../lib/supabase.js'
+import { levelFromXp, xpToNextLevel } from '../lib/xp.js'
+import { useAuth } from './AuthContext.jsx'
 
-// Por enquanto são valores iniciais de uma conta nova.
-// Na etapa do Supabase isto passa a ler a tabela `profiles`.
-const DEFAULT_PROFILE = {
-  name: 'Léo',
-  level: 1,
-  xp: 0,
-  xpToNext: 100,
-  streak: 0,
-}
+const EMPTY = { name: 'Estudante', xp: 0 }
 
-const ProfileContext = createContext(DEFAULT_PROFILE)
+const ProfileContext = createContext(null)
 
 export function ProfileProvider({ children }) {
-  return <ProfileContext.Provider value={DEFAULT_PROFILE}>{children}</ProfileContext.Provider>
+  const { user } = useAuth()
+  const [row, setRow] = useState(null)
+
+  useEffect(() => {
+    if (!supabase || !user) {
+      setRow(null)
+      return
+    }
+    let cancelado = false
+    supabase
+      .from('profiles')
+      .select('name, xp, daily_goal_minutes, weekly_goal_minutes, enem_date, preferences')
+      .eq('id', user.id)
+      .single()
+      .then(({ data }) => {
+        if (!cancelado) setRow(data)
+      })
+    return () => {
+      cancelado = true
+    }
+  }, [user])
+
+  const value = useMemo(() => {
+    const p = row ?? EMPTY
+    return {
+      ...p,
+      name: p.name.split(' ')[0],
+      fullName: p.name,
+      level: levelFromXp(p.xp),
+      xpToNext: xpToNextLevel(p.xp),
+      streak: 0, // calculado das sessões de estudo, a partir da etapa do Dashboard
+      loaded: row !== null,
+    }
+  }, [row])
+
+  return <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>
 }
 
 export const useProfile = () => useContext(ProfileContext)
