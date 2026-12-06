@@ -107,25 +107,38 @@ Plus Jakarta Sans (400, 500, 600, 700, 800). Título de página 28px/800. Rótul
 
 Observação: todos os números e nomes nas telas são exemplos. Os dados reais vêm do uso.
 
-Ainda falta desenhar: versão de celular (menu vira barra inferior, cards empilhados). O Léo usa iPhone, então isso entra logo depois da versão de computador.
+### Versão de celular (390x844, pensada para iPhone)
+
+Já desenhada no Figma, 10 telas + 4 quadros de abertura. Todas seguem o mesmo estilo (verde e preto zen, vidro forte).
+- **Cabeçalho fixo no topo**: a logo (quadrado verde com K) + "Kairo" sempre visível, chip de XP e avatar.
+- **Barra de abas embaixo** (vidro): Início, Cronômetro, Matérias, Cronograma e Mais. As telas Anotações, Metas, Conquistas, Enem e Configurações ficam dentro de "Mais" (aba Mais fica ativa).
+- Cards empilhados em uma coluna; o conteúdo rola por baixo da barra de abas.
+- Anotações tem botão flutuante "+" (nova anotação).
+- Telas: Login, Dashboard, Cronômetro, Matérias, Cronograma, Anotações, Metas, Conquistas, Enem, Configurações.
 
 ## 8. Animação de abertura (igual à ideia do sistema Borracharia)
 
-Sequência (cerca de 3 a 5 segundos):
-1. A logo do Kairo aparece no meio da tela, grande, girando, com o nome e uma barra de carregamento ("preparando seu espaço de estudo").
-2. Quando os dados carregam, o nome some e a logo voa em arco, girando, até o topo do menu lateral, perdendo velocidade e parando de pé.
-3. Ela encaixa com um pequeno "tuc".
-4. Uma onda verde em círculo sai da logo e vai até os cantos da tela. Cada bloco (menu, cards, gráficos) aparece no instante em que a onda passa por ele; os números começam a contar nessa hora.
+**Regra do Léo:** a logo NÃO gira em nenhum momento. O K só aparece quando a logo já está no lugar dela.
 
-Também vale depois do login (a logo do cartão de login vai para o centro e repete o caminho).
+Sequência (cerca de 3 a 5 segundos):
+1. Aparece no meio da tela um selo verde (quadrado arredondado) **vazio, sem K**, parado, com brilho suave. Embaixo, uma barra de carregamento ("preparando seu espaço de estudo").
+2. Quando os dados carregam, o selo viaja em linha suave até o canto (topo do menu lateral no computador, cabeçalho no celular), **sem girar e ainda sem o K**, deixando um rastro leve.
+3. Ele chega e encaixa no lugar com um pequeno "tuc" (um anel de pulso sai dele).
+4. **Só agora o K aparece dentro do selo** (fade/scale rápido) e o nome "Kairo" aparece ao lado.
+5. Logo depois, uma onda verde em círculo sai do selo e vai até os cantos da tela. Cada bloco (menu, cards, gráficos) aparece no instante em que a onda passa por ele; os números começam a contar nessa hora.
+
+Também vale depois do login (o selo do cartão de login vai para o centro e repete o caminho).
 
 Detalhes técnicos sugeridos:
-- Revelação com `clip-path: circle()` crescendo a partir da posição da logo no menu
+- Selo vazio e o K separados: o K é um elemento próprio com `opacity: 0` e `scale(.7)` até o passo 4
+- Viagem do selo só com `transform: translate()`, sem `rotate`
+- Revelação com `clip-path: circle()` crescendo a partir da posição do selo
 - Anel da onda separado, com borda verde e brilho, expandindo junto
-- Respeitar `prefers-reduced-motion`: sem voo nem onda, só um fade rápido
-- No celular, a logo encaixa no cabeçalho em vez do menu lateral
+- Respeitar `prefers-reduced-motion`: sem viagem nem onda, só um fade rápido (K já visível)
 
-Referência dos quadros no Figma: "Abertura 1" a "Abertura 4".
+Referência dos quadros no Figma:
+- Computador: "Abertura 1" (selo vazio no centro), "Abertura 2" (viajando), "Abertura 3" (chegou, K aparece), "Abertura 4" (onda), "Abertura 5" (sistema final)
+- Celular: "Abertura 1" a "Abertura 4" (mesma ideia)
 
 ## 9. Dados (proposta de tabelas no Supabase — a confirmar na construção)
 
