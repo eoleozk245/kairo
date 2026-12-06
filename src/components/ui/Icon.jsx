@@ -55,6 +55,17 @@ const PATHS = {
     </>
   ),
   play: <path d="M8 5.5v13l10.5-6.5z" />,
+  playfill: <path d="M8 5v14l11-7z" fill="currentColor" />,
+  pause: <path d="M8.5 5.5v13M15.5 5.5v13" strokeWidth="3.4" />,
+  skip: (
+    <>
+      <path d="M6.5 6v12l8-6z" fill="currentColor" />
+      <path d="M17.5 6v12" strokeWidth="2.4" />
+    </>
+  ),
+  reset: <path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4h4" />,
+  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  minus: <path d="M6 12h12" />,
 }
 
 export default function Icon({ name, size = 22, className, ...rest }) {

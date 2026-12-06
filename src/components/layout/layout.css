@@ -22,6 +22,7 @@
   display: grid;
   gap: var(--gap);
   align-content: start;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* ---------- Menu lateral (computador) ---------- */

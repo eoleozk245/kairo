@@ -23,15 +23,17 @@ export function ProgressBar({ value = 0, color, height = 8, className, ...rest }
   )
 }
 
-export function ProgressRing({ value = 0, size = 120, stroke = 10, color, children, className }) {
+// size: número (px) ou texto CSS (ex.: "min(340px, 80vw)"). box: tamanho do desenho, quando size é texto.
+export function ProgressRing({ value = 0, size = 120, box, stroke = 10, color, children, className }) {
   const v = Math.max(0, Math.min(1, value))
-  const r = (size - stroke) / 2
+  const b = typeof size === 'number' ? size : (box ?? 120)
+  const r = (b - stroke) / 2
   const c = 2 * Math.PI * r
   return (
-    <div className={cx('k-ring', className)} style={{ '--size': `${size}px`, ...(color && { '--color': color }) }}>
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
-        <circle className="k-ring__track" cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} />
-        <circle className="k-ring__arc" cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} strokeDasharray={c} strokeDashoffset={c * (1 - v)} />
+    <div className={cx('k-ring', className)} style={{ '--size': typeof size === 'number' ? `${size}px` : size, ...(color && { '--color': color }) }}>
+      <svg viewBox={`0 0 ${b} ${b}`} aria-hidden="true">
+        <circle className="k-ring__track" cx={b / 2} cy={b / 2} r={r} fill="none" strokeWidth={stroke} />
+        <circle className="k-ring__arc" cx={b / 2} cy={b / 2} r={r} fill="none" strokeWidth={stroke} strokeDasharray={c} strokeDashoffset={c * (1 - v)} />
       </svg>
       <div className="k-ring__content">{children}</div>
     </div>
