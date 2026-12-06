@@ -1,0 +1,240 @@
+/* ---------- Avatar ---------- */
+.k-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--green-2);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 14px;
+  flex: none;
+}
+
+/* ---------- Estrutura ---------- */
+.k-shell {
+  min-height: 100vh;
+}
+.k-content {
+  position: relative;
+  padding: calc(var(--safe-top) + var(--header-h) + 8px) 20px calc(var(--tabbar-h) + var(--tabbar-pad-b) + 24px);
+  display: grid;
+  gap: var(--gap);
+  align-content: start;
+}
+
+/* ---------- Menu lateral (computador) ---------- */
+.k-sidebar {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 17px 24px;
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.16), rgba(255, 255, 255, 0.03) 55%);
+  border: 1px solid var(--glass-border);
+  border-left: 0;
+  border-radius: 0 var(--r-card) var(--r-card) 0;
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+}
+.k-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+  margin-bottom: 30px;
+}
+.k-brand__text {
+  display: grid;
+  line-height: 1.15;
+}
+.k-brand__text strong {
+  font-size: 17px;
+  font-weight: 700;
+}
+.k-brand__text span {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.k-nav {
+  display: grid;
+  gap: 3px;
+}
+.k-nav__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+.k-nav__item:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+}
+.k-nav__item.active {
+  background: var(--green-14);
+  border-color: var(--green-30);
+  color: var(--green);
+  font-weight: 600;
+}
+.k-sidebar__bottom {
+  margin-top: auto;
+  display: grid;
+  gap: 14px;
+}
+.k-usercard {
+  display: grid;
+  gap: 9px;
+  padding: 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.k-usercard__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.k-usercard__row > div {
+  display: grid;
+  line-height: 1.2;
+}
+.k-usercard__row strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+.k-usercard__row span:not(.k-avatar) {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.k-usercard__xp {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+/* ---------- Cabeçalho fixo (celular) ---------- */
+.k-mheader {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--safe-top) + var(--header-h));
+  padding: var(--safe-top) 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(5, 9, 7, 0.82), rgba(5, 9, 7, 0.45));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+}
+.k-mheader__brand,
+.k-mheader__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.k-mheader__brand strong {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ---------- Barra de abas (celular) ---------- */
+.k-tabbar {
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--tabbar-h) + var(--tabbar-pad-b));
+  padding: 12px 10px var(--tabbar-pad-b);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  background: rgba(14, 22, 18, 0.72);
+  border: 1px solid var(--glass-border);
+  border-bottom: 0;
+  border-radius: 22px 22px 0 0;
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+}
+.k-tab {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 3px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+}
+.k-tab.active {
+  background: var(--green-14);
+  border-color: var(--green-30);
+  color: var(--green);
+}
+
+/* ---------- Computador ---------- */
+@media (min-width: 900px) {
+  .k-content {
+    padding: var(--content-top) var(--content-right) 28px var(--content-left);
+  }
+}
+
+/* ---------- Tela "Mais" e telas provisórias ---------- */
+.k-page-head {
+  display: grid;
+  gap: 2px;
+}
+.k-page-head p {
+  color: var(--text-dim);
+  font-size: 14px;
+}
+.k-morelist {
+  display: grid;
+  gap: 12px;
+}
+.k-morelink {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  color: var(--text);
+  text-decoration: none;
+}
+.k-morelink__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--green-14);
+  border: 1px solid var(--green-30);
+  color: var(--green);
+  flex: none;
+}
+.k-morelink__text {
+  display: grid;
+  flex: 1;
+}
+.k-morelink__text strong {
+  font-size: 16px;
+}
+.k-morelink__text span {
+  font-size: 12px;
+  color: var(--text-dim);
+}
