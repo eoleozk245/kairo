@@ -5,7 +5,7 @@ import { TAB_ITEMS, MORE_PATHS } from './nav.js'
 export default function TabBar() {
   const { pathname } = useLocation()
   // "Mais" fica ativa em /mais e em todas as telas que moram dentro dela
-  const moreActive = MORE_PATHS.includes(pathname)
+  const moreActive = MORE_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`))
   return (
     <nav className="k-tabbar" aria-label="Principal">
       {TAB_ITEMS.map((i) => (
