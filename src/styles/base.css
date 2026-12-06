@@ -29,9 +29,12 @@ body {
   overflow-x: hidden;
 }
 
-/* Manchas de brilho no fundo: verde em cima à esquerda, teal embaixo à direita */
+/* Manchas de brilho no fundo: verde em cima à esquerda, teal embaixo à direita.
+   A classe .k-glows repete o mesmo fundo na cobertura da animação de abertura. */
 body::before,
-body::after {
+body::after,
+.k-glows::before,
+.k-glows::after {
   content: '';
   position: fixed;
   z-index: 0;
@@ -39,14 +42,16 @@ body::after {
   border-radius: 50%;
   filter: blur(90px);
 }
-body::before {
+body::before,
+.k-glows::before {
   width: 560px;
   height: 460px;
   top: -140px;
   left: -120px;
   background: rgba(16, 185, 129, 0.38);
 }
-body::after {
+body::after,
+.k-glows::after {
   width: 620px;
   height: 520px;
   right: -160px;

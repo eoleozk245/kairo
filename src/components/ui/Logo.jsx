@@ -7,7 +7,7 @@ export default function Logo({ size = 40, glow = false, kVisible = true, classNa
     <span
       className={`k-logo ${glow ? 'k-logo--glow' : ''} ${className}`}
       style={{
-        '--size': `${size}px`,
+        '--size': typeof size === 'number' ? `${size}px` : size,
         '--k-opacity': kVisible ? 1 : 0,
         '--k-scale': kVisible ? 1 : 0.7,
         ...style,

@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
-import { Logo, ProgressBar } from '../ui/index.jsx'
+import { ProgressBar } from '../ui/index.jsx'
+import Brand from './Brand.jsx'
 import Icon from '../ui/Icon.jsx'
 import { useProfile, formatXp } from '../../context/ProfileContext.jsx'
 import { MAIN_ITEMS, SETTINGS_ITEM } from './nav.js'
@@ -17,16 +18,7 @@ export default function Sidebar() {
   const p = useProfile()
   return (
     <aside className="k-sidebar">
-      <div className="k-brand">
-        {/* data-logo-slot: ponto de encaixe da animação de abertura */}
-        <span data-logo-slot>
-          <Logo size={40} />
-        </span>
-        <div className="k-brand__text">
-          <strong>Kairo</strong>
-          <span>estude no seu tempo</span>
-        </div>
-      </div>
+      <Brand variant="desktop" />
 
       <nav className="k-nav" aria-label="Principal">
         {MAIN_ITEMS.map((i) => (
