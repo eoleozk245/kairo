@@ -10,12 +10,15 @@ const ProfileContext = createContext(null)
 export function ProfileProvider({ children }) {
   const { user } = useAuth()
   const [row, setRow] = useState(null)
+  const [ready, setReady] = useState(false)
 
   useEffect(() => {
     if (!supabase || !user) {
       setRow(null)
+      setReady(false)
       return
     }
+    setReady(false)
     let cancelado = false
     supabase
       .from('profiles')
@@ -23,7 +26,9 @@ export function ProfileProvider({ children }) {
       .eq('id', user.id)
       .single()
       .then(({ data }) => {
-        if (!cancelado) setRow(data)
+        if (cancelado) return
+        setRow(data)
+        setReady(true) // pronto também se der erro: o site abre com valores iniciais
       })
     return () => {
       cancelado = true
@@ -40,8 +45,9 @@ export function ProfileProvider({ children }) {
       xpToNext: xpToNextLevel(p.xp),
       streak: 0, // calculado das sessões de estudo, a partir da etapa do Dashboard
       loaded: row !== null,
+      ready,
     }
-  }, [row])
+  }, [row, ready])
 
   return <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>
 }
