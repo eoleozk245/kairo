@@ -1,0 +1,169 @@
+/* ---------- Logo ---------- */
+.k-logo {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--size, 40px);
+  height: var(--size, 40px);
+  border-radius: calc(var(--size, 40px) * 0.3);
+  background: var(--green-2);
+  flex: none;
+}
+.k-logo--glow {
+  box-shadow: 0 0 calc(var(--size, 40px) * 0.5) rgba(16, 185, 129, 0.45);
+}
+/* O K é um elemento separado, para a animação de abertura poder escondê-lo */
+.k-logo__k {
+  width: 56%;
+  height: 56%;
+  color: var(--ink);
+  opacity: var(--k-opacity, 1);
+  transform: scale(var(--k-scale, 1));
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+/* ---------- Card de vidro ---------- */
+.k-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-card);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  padding: var(--pad, 18px);
+}
+.k-glass--tint {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.12), rgba(255, 255, 255, 0.04));
+  border-color: var(--green-30);
+}
+
+/* ---------- Barra de progresso ---------- */
+.k-bar {
+  height: var(--h, 8px);
+  border-radius: var(--r-pill);
+  background: var(--track);
+  overflow: hidden;
+}
+.k-bar__fill {
+  height: 100%;
+  width: calc(var(--value, 0) * 100%);
+  border-radius: inherit;
+  background: var(--color, var(--green));
+  transition: width 0.9s var(--ease);
+}
+
+/* ---------- Anel de progresso ---------- */
+.k-ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--size, 120px);
+  height: var(--size, 120px);
+}
+.k-ring svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+.k-ring__track {
+  stroke: var(--track);
+}
+.k-ring__arc {
+  stroke: var(--color, var(--green));
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.55));
+  transition: stroke-dashoffset 0.9s var(--ease);
+}
+.k-ring__content {
+  position: relative;
+  text-align: center;
+}
+
+/* ---------- Chip ---------- */
+.k-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+}
+.k-chip--green {
+  background: var(--green-14);
+  border-color: var(--green-30);
+  color: var(--green-light);
+}
+
+/* ---------- Botão ---------- */
+.k-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--green);
+  color: var(--ink);
+  transition: transform 0.15s var(--ease), filter 0.15s;
+}
+.k-btn:hover {
+  filter: brightness(1.06);
+}
+.k-btn:active {
+  transform: scale(0.97);
+}
+.k-btn--ghost {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--glass-border);
+  color: var(--text);
+  font-weight: 600;
+}
+.k-btn--block {
+  width: 100%;
+}
+.k-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Toggle ---------- */
+.k-toggle {
+  position: relative;
+  width: 44px;
+  height: 26px;
+  padding: 0;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--track);
+  transition: background 0.2s;
+  flex: none;
+}
+.k-toggle::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform 0.2s var(--ease);
+}
+.k-toggle[aria-checked='true'] {
+  background: var(--green);
+  border-color: var(--green);
+}
+.k-toggle[aria-checked='true']::after {
+  background: var(--ink);
+  transform: translateX(18px);
+}
