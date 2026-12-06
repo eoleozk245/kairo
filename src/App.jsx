@@ -8,6 +8,8 @@ import RequireAuth from './components/layout/RequireAuth.jsx'
 import PageStub from './pages/PageStub.jsx'
 import Login from './pages/Login.jsx'
 import Timer from './pages/Timer.jsx'
+import Subjects from './pages/Subjects.jsx'
+import Schedule from './pages/Schedule.jsx'
 import More from './pages/More.jsx'
 import Settings from './pages/Settings.jsx'
 
@@ -32,8 +34,8 @@ export default function App() {
             >
               <Route index element={<PageStub title="Dashboard" subtitle="Seu resumo de estudo" />} />
               <Route path="cronometro" element={<Timer />} />
-              <Route path="materias" element={<PageStub title="Matérias" subtitle="Livros do 3º ano e conteúdo completo do Enem" />} />
-              <Route path="cronograma" element={<PageStub title="Cronograma" subtitle="Sua semana de estudo" />} />
+              <Route path="materias" element={<Subjects />} />
+              <Route path="cronograma" element={<Schedule />} />
               <Route path="anotacoes" element={<PageStub title="Anotações" subtitle="Resumos e dúvidas por matéria" />} />
               <Route path="metas" element={<PageStub title="Metas" subtitle="Semana, mês e meta diária" />} />
               <Route path="conquistas" element={<PageStub title="Conquistas" subtitle="Nível, XP e medalhas" />} />
