@@ -1,0 +1,112 @@
+/* Animação de abertura.
+   Camadas (de baixo para cima): site < cobertura (z 40) < selo e barra (z 50) < anéis, rastro e logo (z 60) */
+
+.k-intro__cover {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--bg);
+}
+
+.k-intro__stage {
+  --seal: 96px;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+@media (max-width: 899px) {
+  .k-intro__stage {
+    --seal: 88px;
+  }
+}
+
+.k-intro__group {
+  display: grid;
+  justify-items: center;
+  gap: 32px;
+}
+.k-intro__seal {
+  display: inline-grid;
+}
+.k-intro__seal .k-logo {
+  box-shadow: 0 0 40px rgba(16, 185, 129, 0.45);
+}
+.k-intro__seal--breathe .k-logo {
+  animation: k-breathe 2.4s ease-in-out infinite;
+}
+@keyframes k-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 34px rgba(16, 185, 129, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 56px rgba(16, 185, 129, 0.6);
+  }
+}
+
+.k-intro__info {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  transition: opacity 0.3s;
+}
+.k-intro__info span {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.k-intro__bar {
+  width: 200px;
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: var(--track);
+  overflow: hidden;
+}
+.k-intro__bar i {
+  display: block;
+  height: 100%;
+  width: calc(var(--p) * 100%);
+  border-radius: inherit;
+  background: var(--green);
+  transition-property: width;
+  transition-timing-function: var(--ease);
+}
+
+/* Peças posicionadas por JavaScript, sempre por cima */
+.k-intro__abs {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+}
+.k-intro__target {
+  border: 1.5px dashed rgba(52, 211, 153, 0.7);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.k-intro__target.is-on {
+  opacity: 1;
+}
+.k-intro__ghost {
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.5);
+  opacity: 0;
+}
+.k-intro__pulse {
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  opacity: 0;
+}
+.k-intro__ring {
+  border-radius: 50%;
+  border: 2px solid var(--green);
+  box-shadow: 0 0 28px rgba(52, 211, 153, 0.65), inset 0 0 50px rgba(52, 211, 153, 0.16);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+}
+.k-intro__ring--2 {
+  border-width: 1px;
+  box-shadow: none;
+}

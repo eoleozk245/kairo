@@ -1,5 +1,6 @@
 import { Navigate } from 'react-router-dom'
 import { Logo } from '../ui/index.jsx'
+import Splash from '../../intro/Splash.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { supabaseConfigured } from '../../lib/supabase.js'
 
@@ -21,14 +22,8 @@ export default function RequireAuth({ children }) {
     )
   }
 
-  // Ainda descobrindo se há login: mostra só o selo (a animação de abertura entra na etapa 4)
-  if (session === undefined) {
-    return (
-      <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center' }}>
-        <Logo size={72} glow kVisible={false} />
-      </div>
-    )
-  }
+  // Ainda descobrindo se há login: mesma tela de espera da animação de abertura
+  if (session === undefined) return <Splash />
 
   if (!session) return <Navigate to="/login" replace />
   return children
