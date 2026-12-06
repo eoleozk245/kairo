@@ -1,0 +1,57 @@
+/* Tokens do Kairo: cores, raios e medidas ficam só aqui */
+:root {
+  /* cores */
+  --bg: #050907;
+  --text: #e8f5ee;
+  --text-dim: #8fb0a0;
+  --green: #34d399;
+  --green-2: #10b981;
+  --ink: #04110b;
+  --green-light: #6ee7b7;
+  --lime: #bef264;
+  --mint: #a7f3d0;
+  --teal: #0d9488;
+  --subject-colors: #34d399, #bef264, #2dd4bf, #a7f3d0, #86efac, #99f6e4, #d9f99d, #6ee7b7, #5eead4;
+
+  /* vidro */
+  --glass-bg: rgba(255, 255, 255, 0.055);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: 18px;
+  --track: rgba(255, 255, 255, 0.1);
+  --green-14: rgba(52, 211, 153, 0.14);
+  --green-30: rgba(52, 211, 153, 0.3);
+
+  /* raios */
+  --r-card: 20px;
+  --r-control: 12px;
+  --r-field: 14px;
+  --r-pill: 99px;
+
+  /* layout (computador) */
+  --sidebar-w: 248px;
+  --content-left: 280px;
+  --content-right: 32px;
+  --content-top: 28px;
+  --gap: 16px;
+
+  /* layout (celular) */
+  --header-h: 60px;
+  --tabbar-h: 68px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* tipografia */
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-title: 28px;
+  --fs-label: 11px;
+
+  /* movimento */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 899px) {
+  :root {
+    --r-card: 18px;
+    --fs-title: 24px;
+  }
+}
